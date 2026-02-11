@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 맥북 개발 세팅 완료 축하! 🎉</title>
+    <style>
+        /* ============================================
+           기본 페이지 스타일
+           - 전체 화면을 어두운 밤하늘처럼 설정
+        ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a0a2e 50%, #0d0d1a 100%);
+            /* 그라데이션으로 깊은 밤하늘 느낌 연출 */
+            font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           축하 메시지 스타일
+           - 화면 상단에 빛나는 타이포그래피
+        ============================================ */
+        .celebration-text {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 10;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8),
+                         0 0 40px rgba(255, 100, 100, 0.5);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .celebration-text h1 {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .celebration-text p {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            opacity: 0.9;
+            color: #ffd700;
+        }
+
+        /* 빛나는 펄스 애니메이션 */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; filter: brightness(1); }
+            50% { opacity: 0.9; filter: brightness(1.3); }
+        }
+
+        /* ============================================
+           폭죽 캔버스 영역
+           - 전체 화면을 덮어서 immersive한 경험 제공
+        ============================================ */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2; /* 눈/별 위에 폭죽이 보이도록 */
+        }
+
+        /* 별 반짝임 효과를 위한 레이어 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 50px 160px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.7), transparent);
+            background-size: 200px 200px;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ============================================
+           눈 내리는 레이어
+           - 폭죽 분위기를 깨지 않도록 매우 은은하게
+        ============================================ */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* 눈은 클릭 이벤트를 막지 않도록 설정 */
+            z-index: 1; /* 별(0) 위, 폭죽(2) 아래 */
+        }
+
+        /* ============================================
+           중앙 메인 메시지
+           - Tommy의 코딩 데뷔를 축하하는 힙한 타이포
+        ============================================ */
+        .main-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #ffffff;
+            z-index: 11;
+
+            /* 힙한 느낌의 타이포: 두께감 + 자간 + 살짝 기울기 + 네온 */
+            font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-size: clamp(1.1rem, 3.3vw, 2.3rem);
+            text-shadow:
+                0 0 8px rgba(0, 255, 255, 0.6),
+                0 0 18px rgba(255, 0, 255, 0.6),
+                0 0 32px rgba(255, 255, 255, 0.9);
+            filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.9));
+            transform-origin: center;
+            animation: main-message-glow 3s ease-in-out infinite alternate;
+        }
+
+        .main-message span {
+            display: block;
+        }
+
+        .main-message span.korean {
+            /* 한글 부분은 조금 더 크게 */
+            font-size: clamp(1.3rem, 4vw, 2.6rem);
+            margin-bottom: 0.4rem;
+        }
+
+        .main-message span.english {
+            opacity: 0.85;
+            font-size: clamp(0.8rem, 2vw, 1.1rem);
+        }
+
+        @keyframes main-message-glow {
+            0% {
+                transform: translate(-50%, -50%) skewX(-6deg) scale(1);
+                opacity: 0.95;
+            }
+            50% {
+                transform: translate(-50%, -50%) skewX(-4deg) scale(1.03);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) skewX(-2deg) scale(1.06);
+                opacity: 0.98;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 별이 반짝이는 배경 레이어 -->
+    <div class="stars"></div>
+
+    <!-- 은은하게 눈이 내리는 캔버스 -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- 축하 메시지 -->
+    <div class="celebration-text">
+        <h1>🎊 축하합니다! 🎊</h1>
+        <p>맥북 개발 세팅 완료!</p>
+    </div>
+
+    <!-- 화면 중앙 메인 메시지 -->
+    <div class="main-message">
+        <!-- 한글 라인 -->
+        <span class="korean">Tommy의 코딩 데뷔를 축하합니다!</span>
+        <!-- 선택적 영어 서브 타이틀로 힙한 감성 추가 -->
+        <span class="english">CELEBRATING TOMMY&apos;S CODING DEBUT</span>
+    </div>
+
+    <!-- 폭죽이 터지는 캔버스 -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <script>
+        /* ============================================
+           폭죽 애니메이션 - 메인 스크립트
+           Canvas API를 사용해 실시간으로 폭죽 렌더링
+        ============================================ */
+
+        // 폭죽 캔버스와 컨텍스트 가져오기
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // 눈 캔버스와 컨텍스트 가져오기 (은은한 눈 내림 표현)
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+
+        // 화면 크기에 맞게 캔버스 크기 설정 (retina 디스플레이 대응)
+        function resizeCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+
+            // 폭죽 캔버스 크기 조정
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            canvas.style.width = window.innerWidth + 'px';
+            canvas.style.height = window.innerHeight + 'px';
+
+            // 눈 캔버스 크기 조정
+            snowCanvas.width = window.innerWidth * dpr;
+            snowCanvas.height = window.innerHeight * dpr;
+            snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            snowCanvas.style.width = window.innerWidth + 'px';
+            snowCanvas.style.height = window.innerHeight + 'px';
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        /* ============================================
+           눈송이 클래스
+           - 폭죽보다 한 단계 아래 레벨에서 계속 내려오는 눈
+        ============================================ */
+        class Snowflake {
+            constructor(width, height) {
+                // 화면 상단에서 랜덤하게 시작
+                this.reset(width, height, true);
+            }
+
+            reset(width, height, fromTop = false) {
+                this.x = Math.random() * width;
+                this.y = fromTop ? Math.random() * height * -1 : -10;
+                this.radius = Math.random() * 2 + 0.5; // 너무 크지 않게, 은은하게
+                this.speedY = Math.random() * 0.6 + 0.3;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.alpha = Math.random() * 0.4 + 0.2; // 반투명
+                this.swing = Math.random() * 1.5;
+                this.angle = Math.random() * Math.PI * 2;
+            }
+
+            update(width, height) {
+                this.angle += 0.01;
+                this.x += this.speedX + Math.cos(this.angle) * 0.1 * this.swing;
+                this.y += this.speedY;
+
+                // 화면 밖으로 나가면 다시 위에서 등장
+                if (this.y - this.radius > height) {
+                    this.reset(width, height);
+                }
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // 눈송이 여러 개 생성
+        const snowflakes = [];
+        const SNOWFLAKE_COUNT = 140; // 적당히 많은 양으로, 하지만 과하지 않게
+
+        function initSnow() {
+            snowflakes.length = 0;
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
+                snowflakes.push(new Snowflake(width, height));
+            }
+        }
+
+        initSnow();
+
+        // 눈을 한 프레임 그리는 함수
+        function drawSnowFrame() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            // 이전 프레임을 완전히 지우지 않고 아주 살짝만 지워서 부드러운 잔상 느낌
+            snowCtx.fillStyle = 'rgba(10, 10, 26, 0.08)';
+            snowCtx.fillRect(0, 0, width, height);
+
+            // 눈송이 업데이트 + 드로잉
+            for (const flake of snowflakes) {
+                flake.update(width, height);
+                flake.draw(snowCtx);
+            }
+        }
+
+        /* ============================================
+           폭죽 색상 팔레트
+           화려한 축하용 색상들
+        ============================================ */
+        const fireworkColors = [
+            '#ff0000', '#ff6600', '#ffcc00', '#00ff00', '#00ffff',
+            '#0066ff', '#9900ff', '#ff00ff', '#ff3366', '#66ff66',
+            '#ffaa00', '#00ffcc', '#ff66ff', '#ffffff', '#ffff00'
+        ];
+
+        /* ============================================
+           파티클 클래스
+           폭죽이 터질 때 나오는 각 작은 점(입자)
+        ============================================ */
+        class Particle {
+            constructor(x, y, color, velocity, decay = 0.02) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = velocity;  // { x, y } 속도 벡터
+                this.alpha = 1;            // 투명도 (1 = 불투명)
+                this.decay = decay;        // 사라지는 속도
+                this.size = Math.random() * 2 + 0.5;  // 입자 크기
+            }
+
+            // 매 프레임마다 파티클 위치와 상태 업데이트
+            update() {
+                this.velocity.y += 0.02;   // 중력 효과
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;  // 점점 사라지게
+            }
+
+            // 화면에 파티클 그리기
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        /* ============================================
+           폭죽 로켓 클래스
+           하늘로 날아가다가 폭발하는 로켓
+        ============================================ */
+        class Firework {
+            constructor() {
+                // 화면 하단에서 랜덤한 x 위치에서 시작
+                this.x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+                this.y = canvas.height;
+                this.color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                this.velocityY = -(Math.random() * 3 + 4);  // 위로 날아가는 속도
+                this.velocityX = (Math.random() - 0.5) * 2;
+                this.particles = [];
+                this.exploded = false;
+                this.trail = [];  // 꼬리 효과용
+            }
+
+            // 로켓 업데이트 (아직 폭발 전)
+            update() {
+                if (!this.exploded) {
+                    this.velocityY += 0.02;
+                    this.x += this.velocityX;
+                    this.y += this.velocityY;
+
+                    // 꼬리 효과 저장
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 15) this.trail.shift();
+
+                    // 일정 높이에 도달하면 폭발!
+                    if (this.velocityY >= 0) {
+                        this.explode();
+                    }
+                } else {
+                    // 폭발 후 파티클들 업데이트
+                    this.particles.forEach((p, index) => {
+                        p.update();
+                        if (p.alpha <= 0) {
+                            this.particles.splice(index, 1);
+                        }
+                    });
+                }
+            }
+
+            // 화려한 폭발 효과 생성
+            explode() {
+                this.exploded = true;
+
+                // 파티클 개수 (50~150개로 화려하게!)
+                const particleCount = Math.floor(Math.random() * 100) + 50;
+
+                for (let i = 0; i < particleCount; i++) {
+                    // 360도 전 방향으로 퍼지는 속도 계산
+                    const angle = (Math.PI * 2 / particleCount) * i + Math.random();
+                    const speed = Math.random() * 8 + 4;
+                    const velocity = {
+                        x: Math.cos(angle) * speed,
+                        y: Math.sin(angle) * speed
+                    };
+
+                    // 색상 변형 (같은 계열로 약간씩 다르게)
+                    const colorVariation = Math.random();
+                    let color = this.color;
+                    if (colorVariation > 0.7) {
+                        color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                    } else if (colorVariation > 0.4) {
+                        color = '#ffffff';  // 일부는 흰색으로 반짝임
+                    }
+
+                    this.particles.push(new Particle(this.x, this.y, color, velocity, Math.random() * 0.02 + 0.01));
+                }
+            }
+
+            draw() {
+                if (!this.exploded) {
+                    // 로켓 꼬리 그리기 (그라데이션 꼬리)
+                    for (let i = 0; i < this.trail.length; i++) {
+                        const t = this.trail[i];
+                        const alpha = (i / this.trail.length) * 0.5;
+                        ctx.fillStyle = this.color;
+                        ctx.globalAlpha = alpha;
+                        ctx.beginPath();
+                        ctx.arc(t.x, t.y, 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+
+                    // 로켓 본체 (빛나는 점)
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                } else {
+                    // 폭발한 파티클들 그리기
+                    this.particles.forEach(p => p.draw());
+                }
+            }
+        }
+
+        /* ============================================
+           메인 애니메이션 루프
+        ============================================ */
+        const fireworks = [];
+        let frameCount = 0;
+
+        // 새로운 폭죽 발사 간격 (30~90 프레임마다)
+        const launchInterval = 60;
+
+        function animate() {
+            // 눈은 폭죽보다 아래 레이어에서 먼저 갱신
+            drawSnowFrame();
+
+            // 반투명 검정으로 그리면 꼬리/잔상 효과
+            ctx.fillStyle = 'rgba(10, 10, 26, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            frameCount++;
+
+            // 주기적으로 새 폭죽 발사
+            if (frameCount % launchInterval === 0 || (frameCount < 120 && frameCount % 30 === 0)) {
+                fireworks.push(new Firework());
+                // 가끔 2개 동시에!
+                if (Math.random() > 0.7) {
+                    setTimeout(() => fireworks.push(new Firework()), 200);
+                }
+            }
+
+            // 모든 폭죽 업데이트 및 그리기
+            fireworks.forEach((fw, index) => {
+                fw.update();
+                fw.draw();
+
+                // 완전히 사라진 폭죽 제거 (메모리 관리)
+                if (fw.exploded && fw.particles.length === 0) {
+                    fireworks.splice(index, 1);
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // 애니메이션 시작!
+        animate();
+
+        // 페이지 로드 시 환영 폭죽 3발 동시 발사
+        setTimeout(() => {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => fireworks.push(new Firework()), i * 150);
+            }
+        }, 500);
+    </script>
+</body>
+</html>
